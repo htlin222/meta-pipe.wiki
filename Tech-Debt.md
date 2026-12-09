@@ -12,6 +12,8 @@
 
 ## 仍需維護的環節
 
+![檔案交接檢查：篩選核對全文與 PRISMA 筆數，分析核對對比方向及 R 腳本和套件一致性，稿件核對輸出圖表及數值。](https://raw.githubusercontent.com/wiki/htlin222/meta-pipe/figures/checks-zh.png)
+
 | 環節 | 風險與維護方式 |
 | --- | --- |
 | Python、R 與 Quarto 間的檔案交接 | 欄位、對比方向或檔名變更可能產生看似合理的數字。更新 schema 時一併核對 fixtures、驗證工具與渲染後的表格。[#44](https://github.com/htlin222/meta-pipe/pull/44) · [#63](https://github.com/htlin222/meta-pipe/pull/63) |

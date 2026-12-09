@@ -4,6 +4,8 @@
 
 ## Completed milestones
 
+![Milestones in 2026: core pipeline early in the year, full workflow test and repairs in September, and agent portability, the R package, and new analysis methods in December.](https://raw.githubusercontent.com/wiki/htlin222/meta-pipe/figures/roadmap-en.png)
+
 | Period | Milestone |
 | --- | --- |
 | Early 2026 | Established the staged pipeline, `projects/<name>/` layout, ICI-TNBC example, and experimental agent teams. |

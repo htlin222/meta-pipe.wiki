@@ -18,16 +18,7 @@
 
 高內聚讓同一階段的指引、指令和範本放在一起。階段之間以 BibTeX、CSV、YAML 及分析輸出交接，減少對其他模組的直接呼叫。這是以檔案串接的管線。Python 負責檢索、篩選與萃取，R 負責分析，Quarto 將結果與方法組成稿件。
 
-```mermaid
-flowchart TB
-    UI["終端機或代理"] --> S["階段指引與編排"]
-    S --> P["Python 檢索、篩選與萃取"]
-    P --> F["專案階段檔案"]
-    F --> R["R 分析與圖表"]
-    R --> Q["Quarto 稿件"]
-    P --> L["可設定的 LLM 後端"]
-    F --> G["共用階段檢核"]
-```
+![代理或終端機依階段指引啟動。Python 產生 extraction.csv，R 寫入 06_analysis，Quarto 組裝 07_manuscript。LLM 後端可替換，各階段檢查必要產物。](https://raw.githubusercontent.com/wiki/htlin222/meta-pipe/figures/architecture-zh.png)
 
 ## 架構決策與取捨
 

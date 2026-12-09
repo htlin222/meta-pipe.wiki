@@ -15,6 +15,12 @@
 | 稿件與範例 | 加入 T-DXd 術前治療 NMA 範例，補強 Quarto／Typst、篇幅檢查與 RAISE 揭露。流程完成時會提示使用者分享成果。 | [#50](https://github.com/htlin222/meta-pipe/pull/50)、[#52](https://github.com/htlin222/meta-pipe/pull/52)、[#53](https://github.com/htlin222/meta-pipe/pull/53)、[#56](https://github.com/htlin222/meta-pipe/pull/56)、[#57](https://github.com/htlin222/meta-pipe/pull/57)、[#63](https://github.com/htlin222/meta-pipe/pull/63) |
 | README | 新增 arXiv 引用、深淺色範例展示、套件標誌牆與新版專案標誌。 | [#46](https://github.com/htlin222/meta-pipe/pull/46)、[#47](https://github.com/htlin222/meta-pipe/pull/47)、[#60](https://github.com/htlin222/meta-pipe/pull/60)、[#61](https://github.com/htlin222/meta-pipe/pull/61)、[#62](https://github.com/htlin222/meta-pipe/pull/62)、[#65](https://github.com/htlin222/meta-pipe/pull/65) |
 
+### Stage 00 選題查核
+
+![選題查核：先確認 PROSPERO 與 PubMed 查詢完整，再審閱標記文獻並判斷重疊，最後檢查新穎性與可分析性。查詢失敗、截斷或未驗證時回報 UNKNOWN。](https://raw.githubusercontent.com/wiki/htlin222/meta-pipe/figures/topic-zh.png)
+
+有重疊疑慮時，先判讀原始紀錄再決定調整題目或進入下一步。已發表的等同回顧可能使選題判定為 `REJECT`。[判定規則](https://github.com/htlin222/meta-pipe/blob/main/ma-topic-intake/SKILL.md)
+
 ## 審查中的 PR
 
 | PR | 範圍 |

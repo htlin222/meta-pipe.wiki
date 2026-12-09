@@ -15,6 +15,12 @@ Snapshot as of December 10, 2026 (Taipei time). The merge summary covers the lat
 | Manuscripts and examples | The neoadjuvant T-DXd NMA example accompanies Quarto and Typst fixes, manuscript length checks, and RAISE disclosure improvements. The pipeline prompts users to share completed work. | [#50](https://github.com/htlin222/meta-pipe/pull/50), [#52](https://github.com/htlin222/meta-pipe/pull/52), [#53](https://github.com/htlin222/meta-pipe/pull/53), [#56](https://github.com/htlin222/meta-pipe/pull/56), [#57](https://github.com/htlin222/meta-pipe/pull/57), [#63](https://github.com/htlin222/meta-pipe/pull/63) |
 | README | The README adds an arXiv citation, light and dark showcases, a package logo wall, and an updated project logo. | [#46](https://github.com/htlin222/meta-pipe/pull/46), [#47](https://github.com/htlin222/meta-pipe/pull/47), [#60](https://github.com/htlin222/meta-pipe/pull/60), [#61](https://github.com/htlin222/meta-pipe/pull/61), [#62](https://github.com/htlin222/meta-pipe/pull/62), [#65](https://github.com/htlin222/meta-pipe/pull/65) |
 
+### Stage 00 competitor scan
+
+![The competitor scan verifies PROSPERO and PubMed coverage, evaluates flagged records for overlap, and checks novelty and feasibility. Failed, truncated, or unverified searches return UNKNOWN.](https://raw.githubusercontent.com/wiki/htlin222/meta-pipe/figures/topic-en.png)
+
+When the scan flags possible overlap, review the records before proceeding or changing the question. An equivalent published review can lead to `REJECT`. [Decision rules](https://github.com/htlin222/meta-pipe/blob/main/ma-topic-intake/SKILL.md)
+
 ## PRs under review
 
 | PR | Scope |

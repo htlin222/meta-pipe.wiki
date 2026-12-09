@@ -13,6 +13,8 @@
 - 本機可在 `.env` 使用 1Password 的 `op://` 參照，再用 `op run --env-file=.env -- <command>` 執行。Codespaces 也可使用已設定的 Codespaces secrets。[金鑰設定指南](https://github.com/htlin222/meta-pipe/blob/main/ma-search-bibliography/references/api-setup.md) · [PR #51](https://github.com/htlin222/meta-pipe/pull/51) · [PR #54](https://github.com/htlin222/meta-pipe/pull/54)
 - 雲端工作階段若無法編輯 `.env`，先跑 `make keys`，依指引填寫並上傳金鑰範本，建議用 ZIP。收到 `metapipe_api_keys.csv` 或 `metapipe_api_keys.zip` 時，只執行 `uv run tooling/python/import_keys_csv.py import [path]`，其中 `[path]` 是選填路徑。上傳檔由匯入工具處理，代理僅回報金鑰名稱與狀態。[雲端上傳步驟](https://github.com/htlin222/meta-pipe/blob/main/README.md#api-keys-in-a-cloud-session) · [PR #64](https://github.com/htlin222/meta-pipe/pull/64)
 
+![雲端金鑰設定：執行 make keys 取得範本，填妥後以指定檔名上傳 ZIP，匯入工具寫入 .env 並僅回報名稱與狀態。](https://raw.githubusercontent.com/wiki/htlin222/meta-pipe/figures/cloud-zh.png)
+
 ## 測試與續作
 
 ```bash

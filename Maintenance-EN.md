@@ -13,6 +13,8 @@ Run `bash setup.sh` and `bash verify_environment.sh` from the repository root. P
 - For local runs, use 1Password `op://` references in `.env` and run `op run --env-file=.env -- <command>`. GitHub Codespaces can also inject configured Codespaces secrets. [API setup guide](https://github.com/htlin222/meta-pipe/blob/main/ma-search-bibliography/references/api-setup.md) · [PR #51](https://github.com/htlin222/meta-pipe/pull/51) · [PR #54](https://github.com/htlin222/meta-pipe/pull/54)
 - In cloud sessions where you cannot edit `.env`, run `make keys` for the template and upload instructions. ZIP is preferred. For an uploaded `metapipe_api_keys.csv` or `metapipe_api_keys.zip`, run only `uv run tooling/python/import_keys_csv.py import [path]`, with an optional path. The importer handles the uploaded file, and the agent reports only key names and status. [Cloud upload steps](https://github.com/htlin222/meta-pipe/blob/main/README.md#api-keys-in-a-cloud-session) · [PR #64](https://github.com/htlin222/meta-pipe/pull/64)
 
+![For cloud API keys, run make keys to get the template, upload the completed ZIP with the specified filename, and let the importer write .env and report only names and status.](https://raw.githubusercontent.com/wiki/htlin222/meta-pipe/figures/cloud-en.png)
+
 ## Tests and project resumption
 
 ```bash

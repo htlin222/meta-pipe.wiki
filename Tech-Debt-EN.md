@@ -12,6 +12,8 @@
 
 ## Ongoing maintenance
 
+![File handoffs: verify full texts and reconcile PRISMA counts during screening, check contrast direction and R script/package parity during analysis, and inspect rendered figures and table values in the manuscript.](https://raw.githubusercontent.com/wiki/htlin222/meta-pipe/figures/checks-en.png)
+
 | Area | Risk and maintenance |
 | --- | --- |
 | File handoffs across Python, R, and Quarto | Changes to columns, contrast direction, or filenames can yield plausible-looking errors. When a schema changes, check the fixtures, validators, and rendered tables. [#44](https://github.com/htlin222/meta-pipe/pull/44) · [#63](https://github.com/htlin222/meta-pipe/pull/63) |

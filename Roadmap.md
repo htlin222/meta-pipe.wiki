@@ -4,6 +4,8 @@
 
 ## 已完成里程碑
 
+![2026 年里程碑：年初建立核心流程，9 月全流程演練並修正全文及聯賽表，12 月加入跨代理支援、R 套件與新的分析方法。](https://raw.githubusercontent.com/wiki/htlin222/meta-pipe/figures/roadmap-zh.png)
+
 | 時期 | 里程碑 |
 | --- | --- |
 | 2026 年初 | 建立分階段流程、`projects/<name>/` 專案結構、ICI-TNBC 範例與實驗性代理協作。 |

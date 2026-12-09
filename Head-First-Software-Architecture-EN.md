@@ -18,16 +18,7 @@ Architectural characteristics describe the qualities a system needs to preserve.
 
 Cohesion keeps a stage’s instructions, commands, and templates together. Stages pass BibTeX, CSV, YAML, and analysis outputs to reduce direct dependencies on each other. The resulting style is a file-based pipeline. Python handles search, screening, and extraction. R runs analyses, and Quarto assembles the methods and results into a manuscript.
 
-```mermaid
-flowchart TB
-    UI["Terminal or coding agent"] --> S["Stage instructions and orchestration"]
-    S --> P["Python search, screening, and extraction"]
-    P --> F["Project stage files"]
-    F --> R["R analyses and figures"]
-    R --> Q["Quarto manuscript"]
-    P --> L["Configurable LLM backend"]
-    F --> G["Shared stage checks"]
-```
+![An agent or terminal follows the stage instructions. Python writes extraction.csv, R produces 06_analysis, and Quarto builds 07_manuscript. The LLM backend is configurable and stage checks verify required outputs.](https://raw.githubusercontent.com/wiki/htlin222/meta-pipe/figures/architecture-en.png)
 
 ## Architectural decisions and trade-offs
 
