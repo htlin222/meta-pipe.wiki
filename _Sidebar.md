@@ -1,10 +1,22 @@
 ### meta-pipe Wiki
 
-- **[專案簡介](Home)**
-- **[維護指南](Maintenance)**
-- **[發展藍圖](Roadmap)**
-- **[近期計畫](Plan)**
-- **[技術債](Tech-Debt)**
+**繁體中文**
+
+- [專案簡介](Home)
+- [維護指南](Maintenance)
+- [發展藍圖](Roadmap)
+- [近期計畫](Plan)
+- [技術債](Tech-Debt)
+- [軟體架構](Head-First-Software-Architecture)
+
+**English**
+
+- [Home](Home-EN)
+- [Maintenance](Maintenance-EN)
+- [Roadmap](Roadmap-EN)
+- [Current plan](Plan-EN)
+- [Technical debt](Tech-Debt-EN)
+- [Software architecture](Head-First-Software-Architecture-EN)
 
 ---
 

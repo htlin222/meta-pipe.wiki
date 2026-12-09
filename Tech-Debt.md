@@ -1,59 +1,22 @@
-# 技術債（Tech Debt）
+# 技術債
 
-本頁彙整已知的技術債、風險與償還策略，供維護者排序。分為「程式碼」「架構」「文件／流程」「相依性」四類。
+[English](Tech-Debt-EN)
 
-> 償還原則：優先處理「會影響可重現性或正確性」的項目，其次是「拖慢新使用者採用」的項目。
+## 已處理的問題與驗證方式
 
----
+| 曾出現的問題 | 現行維護方式 |
+| --- | --- |
+| 全文篩選實際使用摘要、下載結果其實是 HTML、或第二位審查者覆蓋初審 | 核對全文內容與取用失敗紀錄，並保留各審查者與分片的輸出。合併後核對 PRISMA 筆數。[#44](https://github.com/htlin222/meta-pipe/pull/44) |
+| League table 方向容易讀反，多臂對比或組合療法名稱造成 NMA 出錯 | 核對表格方向。使用 nmakit 的多臂測試，並驗證 `gemtc` 結果已還原原始治療名稱。[#43](https://github.com/htlin222/meta-pipe/pull/43) · [#63](https://github.com/htlin222/meta-pipe/pull/63) |
+| 篩選腳本綁定 Claude CLI | 共用 LLM adapter 支援多個後端。更換模型時重做篩選先導測試。即時網頁模式仍使用 Claude CLI。[#55](https://github.com/htlin222/meta-pipe/pull/55) · [網頁模式](https://github.com/htlin222/meta-pipe/blob/main/web/README.md) |
 
-## 程式碼層
+## 仍需維護的環節
 
-| 項目 | 位置 | 風險 | 建議 |
-| --- | --- | --- | --- |
-| 硬編路徑殘留 | `META_PIPE_ROOT` 已可組態，但仍需全面稽核其他腳本是否有 `/Users/htlin/meta-pipe` 假設 | 中：非本機環境會壞 | grep 全庫 `/Users/htlin`，改用相對或環境變數 |
-| 未實作的資料解析 | `generate_quickstart_guide.py:40` — `# TODO: Parse actual data from files` | 低：目前用佔位資料 | 接上真實專案資料來源 |
-| 測試 fixture 與 schema 易漂移 | `tests/` 中依賴檔案結構的測試 | 中：schema 一改就紅 | 抽出共用 fixture builder，schema 集中定義 |
-| Merge conflict 殘留風險 | git status 顯示 `tooling/python/ai_screen.py` 曾處於 `UU`（未解衝突）狀態 | 高：未解衝突會導致執行錯誤 | 確認衝突已解、`ai_screen.py` 可正常 import 與執行 |
+| 環節 | 風險與維護方式 |
+| --- | --- |
+| Python、R 與 Quarto 間的檔案交接 | 欄位、對比方向或檔名變更可能產生看似合理的數字。更新 schema 時一併核對 fixtures、驗證工具與渲染後的表格。[#44](https://github.com/htlin222/meta-pipe/pull/44) · [#63](https://github.com/htlin222/meta-pipe/pull/63) |
+| NMA 腳本與選用 R 套件 | 兩處程式碼須同步修正。變更後跑 `make metapipe-test` 核對結果。[#59](https://github.com/htlin222/meta-pipe/pull/59) · [#63](https://github.com/htlin222/meta-pipe/pull/63) |
+| 外部檢索與註冊平台 | 連線失敗、截斷或檢索格式錯誤都會影響覆蓋率。查核報告的 `UNKNOWN` 應修正後重跑，並保留查詢紀錄。[選題流程](https://github.com/htlin222/meta-pipe/blob/main/ma-topic-intake/SKILL.md) |
+| 文件與範例更新 | 新方法會同時影響指令、輸出與稿件。驗證模組註冊表，並更新所影響的 SKILL 和可執行範例。[模組註冊表](https://github.com/htlin222/meta-pipe/tree/main/ma-end-to-end) |
 
----
-
-## 架構層
-
-| 項目 | 說明 | 建議 |
-| --- | --- | --- |
-| Python / R 雙語邊界 | 資料在 Python（CSV/DB）與 R（分析）之間交換，schema 契約隱性 | 明確定義交換格式與欄位契約，加驗證層 |
-| Skill 即文件即介面的耦合 | 流程邏輯分散在多個 `SKILL.md`，修改需人工同步 | 建立 SKILL 之間的交叉引用檢查（延伸 `/module-management`） |
-| Agent teams 仍為實驗性 | 平行寫入靠「目錄所有權」約定，缺乏強制隔離 | 用 hook 強制檔案所有權，或改 worktree 隔離 |
-| 品質模式雙軌 | strict/draft 分支散落在多處判斷 | 集中到 `project_meta.py`，避免遺漏分支 |
-
----
-
-## 文件／流程層
-
-| 項目 | 說明 | 建議 |
-| --- | --- | --- |
-| README 缺完整使用範例 | issue #6 | 補端到端範例 + 截圖／影片（#37） |
-| GUI 方向分歧 | PR #41 與 #8 並存 | 收斂為單一路線，關閉重複 PR |
-| `[Unreleased]` 累積過多 | CHANGELOG 已累積 3 個 Sprint | 切版釋出，建立明確版本節點 |
-| 大量 Markdown（約 41,700 行） | skills/references 內容龐大，易有陳舊段落 | 定期用 `vale` 或連結檢查掃描失效引用 |
-
----
-
-## 相依性層
-
-| 項目 | 說明 | 建議 |
-| --- | --- | --- |
-| Claude CLI 版本綁定 | `ai_screen.py` 需 CLI ≥ 2.1.100 且特定 flag | 已有 `_assert_claude_cli()` 啟動檢查；持續追 CLI flag 變動 |
-| 外部 API 依賴 | Entrez / CrossRef / OpenAlex / Unpaywall / Scopus | 已有 fallback 鏈；補上速率限制與快取以降風險 |
-| R 環境設定脆弱 | `setup.sh` 曾在 macOS ARM 因 `fs` 套件需 cmake 失敗（#24，已修） | R 套件化（#18）可根本降低此類風險 |
-| uv/renv 鎖檔漂移 | 新增依賴若忘記 lock/snapshot 會破壞可重現性 | CI 檢查 lock 一致性 |
-
----
-
-## 償還優先序（建議）
-
-1. **高**：確認 `ai_screen.py` 無殘留 merge conflict、可正常執行。
-2. **高**：全庫稽核硬編路徑，確保跨環境可重現。
-3. **中**：測試 fixture／schema 去耦合。
-4. **中**：切版釋出、清空 `[Unreleased]`。
-5. **低**：補文件範例、收斂 GUI、Markdown 陳舊內容清理。
+詳見[維護指南](Maintenance)與[軟體架構](Head-First-Software-Architecture)。
